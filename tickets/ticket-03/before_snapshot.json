@@ -1,0 +1,33 @@
+{
+  "show ip interface brief": [
+    {
+      "interface": "FastEthernet0/0",
+      "ip_address": "192.168.122.102",
+      "status": "up",
+      "proto": "up"
+    },
+    {
+      "interface": "Loopback0",
+      "ip_address": "10.2.2.2",
+      "status": "up",
+      "proto": "up"
+    }
+  ],
+  "show ip bgp summary": [
+    {
+      "router_id": "192.168.122.102",
+      "local_as": "65002",
+      "address_family": "",
+      "bgp_neighbor": "10.1.1.1",
+      "bgp_version": "4",
+      "neighbor_as": "65001",
+      "messages_received": "27",
+      "messages_sent": "27",
+      "table_version": "5",
+      "input_queue": "0",
+      "output_queue": "0",
+      "up_down": "00:23:11",
+      "state_or_prefixes_received": "1"
+    }
+  ]
+}

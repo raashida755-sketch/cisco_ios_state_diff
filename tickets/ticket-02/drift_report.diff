@@ -1,0 +1,25 @@
+--- before_snapshot.json
++++ after_snapshot.json
+@@ -13,21 +13,5 @@
+       "proto": "up"
+     }
+   ],
+-  "show ip bgp summary": [
+-    {
+-      "router_id": "192.168.122.102",
+-      "local_as": "65002",
+-      "address_family": "",
+-      "bgp_neighbor": "192.168.122.101",
+-      "bgp_version": "4",
+-      "neighbor_as": "65011",
+-      "messages_received": "12",
+-      "messages_sent": "13",
+-      "table_version": "0",
+-      "input_queue": "0",
+-      "output_queue": "0",
+-      "up_down": "never",
+-      "state_or_prefixes_received": "Idle"
+-    }
+-  ]
++  "show ip bgp summary": ""
+ }

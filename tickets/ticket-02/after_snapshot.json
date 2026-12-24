@@ -1,0 +1,17 @@
+{
+  "show ip interface brief": [
+    {
+      "interface": "FastEthernet0/0",
+      "ip_address": "192.168.122.102",
+      "status": "up",
+      "proto": "up"
+    },
+    {
+      "interface": "Loopback0",
+      "ip_address": "10.2.2.2",
+      "status": "up",
+      "proto": "up"
+    }
+  ],
+  "show ip bgp summary": ""
+}

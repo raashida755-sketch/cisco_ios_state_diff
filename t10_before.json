@@ -1,0 +1,15 @@
+{
+  "show ip ospf neighbor": "",
+  "show ip ospf interface brief": [
+    {
+      "interface": "Fa0/0",
+      "process": "1",
+      "area": "0",
+      "ip_address": "192.168.122.102",
+      "prefix_length": "24",
+      "cost": "1",
+      "state": "DR",
+      "neighbors_fc": "0/0"
+    }
+  ]
+}

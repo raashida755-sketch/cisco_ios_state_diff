@@ -1,0 +1,18 @@
+--- before_snapshot.json
++++ after_snapshot.json
+@@ -21,12 +21,12 @@
+       "bgp_neighbor": "10.1.1.1",
+       "bgp_version": "4",
+       "neighbor_as": "65001",
+-      "messages_received": "27",
+-      "messages_sent": "27",
++      "messages_received": "33",
++      "messages_sent": "32",
+       "table_version": "5",
+       "input_queue": "0",
+       "output_queue": "0",
+-      "up_down": "00:23:11",
++      "up_down": "00:28:48",
+       "state_or_prefixes_received": "1"
+     }
+   ]

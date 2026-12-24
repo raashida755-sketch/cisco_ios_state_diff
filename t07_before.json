@@ -1,0 +1,15 @@
+{
+  "show ip ospf neighbor": "\nNeighbor ID     Pri   State           Dead Time   Address         Interface\n198.51.100.1      1   DOWN/DROTHER       -        192.168.122.101 FastEthernet0/0",
+  "show ip ospf interface brief": [
+    {
+      "interface": "Fa0/0",
+      "process": "1",
+      "area": "0",
+      "ip_address": "192.168.122.102",
+      "prefix_length": "24",
+      "cost": "1",
+      "state": "DR",
+      "neighbors_fc": "0/0"
+    }
+  ]
+}

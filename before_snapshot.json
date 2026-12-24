@@ -1,0 +1,71 @@
+{
+  "show ip interface brief": [
+    {
+      "interface": "FastEthernet0/0",
+      "ip_address": "192.168.122.102",
+      "status": "up",
+      "proto": "up"
+    },
+    {
+      "interface": "Loopback0",
+      "ip_address": "10.2.2.2",
+      "status": "up",
+      "proto": "up"
+    }
+  ],
+  "show ip bgp summary": [
+    {
+      "router_id": "10.2.2.2",
+      "local_as": "65001",
+      "address_family": "",
+      "bgp_neighbor": "192.168.122.101",
+      "bgp_version": "4",
+      "neighbor_as": "65001",
+      "messages_received": "35",
+      "messages_sent": "26",
+      "table_version": "9",
+      "input_queue": "0",
+      "output_queue": "0",
+      "up_down": "00:20:41",
+      "state_or_prefixes_received": "2"
+    }
+  ],
+  "show ip bgp": [
+    {
+      "status": "*",
+      "path_selection": ">",
+      "route_source": " ",
+      "network": "172.31.50.0/24",
+      "next_hop": "0.0.0.0",
+      "metric": "0",
+      "local_pref": "200",
+      "weight": "32768",
+      "as_path": "",
+      "origin": "i"
+    },
+    {
+      "status": "*",
+      "path_selection": " ",
+      "route_source": "i",
+      "network": "172.31.50.0/24",
+      "next_hop": "192.168.122.101",
+      "metric": "0",
+      "local_pref": "300",
+      "weight": "0",
+      "as_path": "",
+      "origin": "i"
+    },
+    {
+      "status": "*",
+      "path_selection": ">",
+      "route_source": "i",
+      "network": "203.0.113.0",
+      "next_hop": "192.168.122.101",
+      "metric": "0",
+      "local_pref": "300",
+      "weight": "0",
+      "as_path": "",
+      "origin": "i"
+    }
+  ]
+}

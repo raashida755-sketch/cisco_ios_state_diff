@@ -1,0 +1,24 @@
+{
+  "show ip ospf neighbor": [
+    {
+      "neighbor_id": "198.51.100.1",
+      "priority": "1",
+      "state": "FULL/DR",
+      "dead_time": "00:00:30",
+      "ip_address": "192.168.122.101",
+      "interface": "FastEthernet0/0"
+    }
+  ],
+  "show ip ospf interface brief": [
+    {
+      "interface": "Fa0/0",
+      "process": "1",
+      "area": "0",
+      "ip_address": "192.168.122.102",
+      "prefix_length": "24",
+      "cost": "1",
+      "state": "BDR",
+      "neighbors_fc": "1/1"
+    }
+  ]
+}
