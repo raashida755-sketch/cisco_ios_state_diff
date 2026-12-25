@@ -1,0 +1,6 @@
+show running-config
+         ^
+% Invalid input detected at '^' marker.
+
+R1>
+R1>

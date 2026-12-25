@@ -1,0 +1,16 @@
+﻿cml:
+  host: "10.10.20.161"
+  username: "developer"
+  password: "C1sco12345"  # Replace if your CML password is different
+  lab_name: "Lab at Fri 10:58 AM"
+
+devices:
+  - name: "R1"
+    node: "iosv-0"
+    line: 0
+  - name: "R2"
+    node: "iosv-1"
+    line: 0
+  - name: "R3"
+    node: "iosv-2"
+    line: 0
