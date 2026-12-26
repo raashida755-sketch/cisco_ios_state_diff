@@ -1,0 +1,15 @@
+{
+  "ticket": "Lab 22 - Router-on-a-Stick (ROAS) & DHCP Relay",
+  "R1": {
+    "show ip interface brief": "show ip interface brief\r\nInterface                  IP-Address      OK? Method Status                Protocol\r\nGigabitEthernet0/0         10.10.20.201    YES TFTP   up                    up      \r\nGigabitEthernet0/1         10.12.0.1       YES TFTP   up                    up      \r\nGigabitEthernet0/2         unassigned      YES TFTP   up                    up      \r\nGigabitEthernet0/2.10      10.10.10.1      YES TFTP   up                    up      \r\nGigabitEthernet0/2.20      10.20.20.1      YES TFTP   up                    up      \r\nGigabitEthernet0/2.30      10.30.30.1      YES manual up                    up      \r\nGigabitEthernet0/2.99      10.99.99.1      YES TFTP   up                    up      \r\nGigabitEthernet0/3         unassigned      YES TFTP   administratively down down    \r\nLoopback0                  1.1.1.1         YES TFTP   up                    up      \r\nR1#\r\nR1#",
+    "show running-config interface GigabitEthernet0/2.30": "show running-config interface GigabitEthernet0/2.30\r\nBuilding configuration...\r\n\r\nCurrent configuration : 129 bytes\r\n!\r\ninterface GigabitEthernet0/2.30\r\n encapsulation dot1Q 30\r\n ip address 10.30.30.1 255.255.255.0\r\n ip helper-address 10.12.0.2\r\nend\r\n\r\nR1#\r\nR1#"
+  },
+  "R2": {
+    "show ip dhcp binding": "show ip dhcp binding\r\nBindings from all pools not associated with VRF:\r\nIP address          Client-ID/\t \t    Lease expiration        Type\r\n\t\t    Hardware address/\r\n\t\t    User name\r\n10.30.30.11         0063.6973.636f.2d35.    Dec 27 2026 08:54 PM    Automatic\r\n                    3235.342e.3030.3166.\r\n                    2e38.3031.652d.566c.\r\n                    3330\r\nR2#\r\nR2#",
+    "show ip dhcp pool": "show ip dhcp pool\r\n\r\nPool VLAN30_POOL :\r\n Utilization mark (high/low)    : 100 / 0\r\n Subnet size (first/next)       : 0 / 0 \r\n Total addresses                : 254\r\n Leased addresses               : 1\r\n Pending event                  : none\r\n 1 subnet is currently in the pool :\r\n Current index        IP address range                    Leased addresses\r\n 10.30.30.12          10.30.30.1       - 10.30.30.254      1\r\nR2#\r\nR2#"
+  },
+  "SW2": {
+    "show ip interface brief": "show ip interface brief\r\nInterface              IP-Address      OK? Method Status                Protocol\r\nGigabitEthernet0/0     unassigned      YES unset  up                    up      \r\nGigabitEthernet0/1     unassigned      YES unset  up                    up      \r\nGigabitEthernet0/2     unassigned      YES unset  up                    up      \r\nGigabitEthernet0/3     unassigned      YES unset  up                    up      \r\nVlan20                 10.20.20.20     YES manual up                    up      \r\nSW2#\r\nSW2#",
+    "ping 10.12.0.2": "ping 10.12.0.2\r\nType escape sequence to abort.\r\nSending 5, 100-byte ICMP Echos to 10.12.0.2, timeout is 2 seconds:\r\n."
+  }
+}
