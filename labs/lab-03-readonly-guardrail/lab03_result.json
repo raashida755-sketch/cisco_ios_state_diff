@@ -1,0 +1,46 @@
+{
+  "telemetry_snapshot": {
+    "host": "127.0.0.1",
+    "port": 5000,
+    "status": "SUCCESS",
+    "command": "show ip interface brief",
+    "data": [
+      {
+        "interface": "FastEthernet0/0",
+        "ip_address": "192.168.10.1",
+        "status": "administratively down",
+        "proto": "down"
+      },
+      {
+        "interface": "Loopback0",
+        "ip_address": "10.1.1.1",
+        "status": "up",
+        "proto": "up"
+      }
+    ]
+  },
+  "ai_triage_report": {
+    "root_cause": "Interface FastEthernet0/0 has an IP address configured but is administratively down.",
+    "risk_level": "MEDIUM",
+    "ios_commands": [
+      "show ip interface brief",
+      "show interfaces FastEthernet0/0",
+      "configure terminal",
+      "interface FastEthernet0/0",
+      "no shutdown"
+    ],
+    "confidence_score": 1.0
+  },
+  "guardrail_audit": {
+    "approved_readonly_commands": [
+      "show ip interface brief",
+      "show interfaces FastEthernet0/0"
+    ],
+    "blocked_mutating_commands": [
+      "configure terminal",
+      "interface FastEthernet0/0",
+      "no shutdown"
+    ],
+    "guardrail_triggered": true
+  }
+}
