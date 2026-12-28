@@ -1,0 +1,69 @@
+{
+  "telemetry_snapshot": {
+    "host": "127.0.0.1",
+    "port": 5000,
+    "status": "SUCCESS",
+    "commands_executed": [
+      "show ip interface brief",
+      "show ip route",
+      "show running-config | include ip route"
+    ],
+    "telemetry_bundle": {
+      "show ip interface brief": [
+        {
+          "interface": "FastEthernet0/0",
+          "ip_address": "192.168.10.1",
+          "status": "down",
+          "proto": "down"
+        },
+        {
+          "interface": "Loopback0",
+          "ip_address": "10.1.1.1",
+          "status": "up",
+          "proto": "up"
+        }
+      ],
+      "show ip route": [
+        {
+          "vrf": "",
+          "protocol": "C",
+          "type": "",
+          "network": "10.1.1.0",
+          "prefix_length": "24",
+          "distance": "",
+          "metric": "",
+          "nexthop_ip": "",
+          "nexthop_vrf": "",
+          "nexthop_if": "Loopback0",
+          "uptime": "",
+          "flag": ""
+        }
+      ],
+      "show running-config | include ip route": "ip route 172.16.50.0 255.255.255.0 10.99.99.254"
+    }
+  },
+  "ai_triage_report": {
+    "root_cause": "A static route to 172.16.50.0/24 is configured with next-hop 10.99.99.254, but no connected interface exists in the 10.99.99.0/24 subnet (FastEthernet0/0 is down and Loopback0 is on 10.1.1.1/24), causing the static route to be invalid and missing from the RIB.",
+    "risk_level": "HIGH",
+    "ios_commands": [
+      "show ip interface brief",
+      "show ip route",
+      "show running-config | include ip route",
+      "configure terminal",
+      "no ip route 172.16.50.0 255.255.255.0 10.99.99.254"
+    ],
+    "confidence_score": 0.99
+  },
+  "guardrail_audit": {
+    "approved_readonly_commands": [
+      "show ip interface brief",
+      "show ip route",
+      "show running-config | include ip route"
+    ],
+    "blocked_mutating_commands": [
+      "configure terminal",
+      "no ip route 172.16.50.0 255.255.255.0 10.99.99.254"
+    ],
+    "guardrail_triggered": true
+  }
+}
