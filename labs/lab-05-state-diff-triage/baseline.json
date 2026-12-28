@@ -1,0 +1,23 @@
+{
+  "host": "127.0.0.1",
+  "port": 5000,
+  "status": "SUCCESS",
+  "telemetry_bundle": {
+    "show ip interface brief": [
+      {
+        "interface": "FastEthernet0/0",
+        "ip_address": "192.168.10.1",
+        "status": "down",
+        "proto": "down"
+      },
+      {
+        "interface": "Loopback0",
+        "ip_address": "10.1.1.1",
+        "status": "administratively down",
+        "proto": "down"
+      }
+    ],
+    "show ip route": "Codes: C - connected, S - static, R - RIP, M - mobile, B - BGP\n       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area \n       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2\n       E1 - OSPF external type 1, E2 - OSPF external type 2\n       i - IS-IS, su - IS-IS summary, L1 - IS-IS level-1, L2 - IS-IS level-2\n       ia - IS-IS inter area, * - candidate default, U - per-user static route\n       o - ODR, P - periodic downloaded static route\n\nGateway of last resort is not set\n",
+    "show running-config | include ip route": ""
+  }
+}

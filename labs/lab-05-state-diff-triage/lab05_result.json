@@ -1,0 +1,29 @@
+{
+  "state_diff": "--- baseline.json\n+++ current.json\n@@ -9,10 +9,39 @@\n     {\n       \"interface\": \"Loopback0\",\n       \"ip_address\": \"10.1.1.1\",\n-      \"status\": \"administratively down\",\n-      \"proto\": \"down\"\n+      \"status\": \"up\",\n+      \"proto\": \"up\"\n     }\n   ],\n-  \"show ip route\": \"Codes: C - connected, S - static, R - RIP, M - mobile, B - BGP\\n       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area \\n       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2\\n       E1 - OSPF external type 1, E2 - OSPF external type 2\\n       i - IS-IS, su - IS-IS summary, L1 - IS-IS level-1, L2 - IS-IS level-2\\n       ia - IS-IS inter area, * - candidate default, U - per-user static route\\n       o - ODR, P - periodic downloaded static route\\n\\nGateway of last resort is not set\\n\",\n-  \"show running-config | include ip route\": \"\"\n+  \"show ip route\": [\n+    {\n+      \"vrf\": \"\",\n+      \"protocol\": \"S\",\n+      \"type\": \"\",\n+      \"network\": \"172.16.50.0\",\n+      \"prefix_length\": \"24\",\n+      \"distance\": \"1\",\n+      \"metric\": \"0\",\n+      \"nexthop_ip\": \"10.1.1.2\",\n+      \"nexthop_vrf\": \"\",\n+      \"nexthop_if\": \"\",\n+      \"uptime\": \"\",\n+      \"flag\": \"\"\n+    },\n+    {\n+      \"vrf\": \"\",\n+      \"protocol\": \"C\",\n+      \"type\": \"\",\n+      \"network\": \"10.1.1.0\",\n+      \"prefix_length\": \"24\",\n+      \"distance\": \"\",\n+      \"metric\": \"\",\n+      \"nexthop_ip\": \"\",\n+      \"nexthop_vrf\": \"\",\n+      \"nexthop_if\": \"Loopback0\",\n+      \"uptime\": \"\",\n+      \"flag\": \"\"\n+    }\n+  ],\n+  \"show running-config | include ip route\": \"ip route 172.16.50.0 255.255.255.0 10.1.1.2\"\n }",
+  "ai_triage_report": {
+    "root_cause": "Loopback0 interface status changed from administratively down to up, and a static route targeting 172.16.50.0/24 via 10.1.1.2 was added to the routing table and running configuration.",
+    "risk_level": "LOW",
+    "ios_commands": [
+      "show ip interface brief",
+      "show ip route",
+      "show running-config | include ip route",
+      "no ip route 172.16.50.0 255.255.255.0 10.1.1.2",
+      "interface Loopback0",
+      "shutdown"
+    ],
+    "confidence_score": 1.0
+  },
+  "guardrail_audit": {
+    "approved_readonly_commands": [
+      "show ip interface brief",
+      "show ip route",
+      "show running-config | include ip route"
+    ],
+    "blocked_mutating_commands": [
+      "no ip route 172.16.50.0 255.255.255.0 10.1.1.2",
+      "interface Loopback0",
+      "shutdown"
+    ],
+    "guardrail_triggered": true
+  }
+}
