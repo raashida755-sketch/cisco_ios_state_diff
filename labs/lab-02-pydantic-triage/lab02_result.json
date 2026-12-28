@@ -1,0 +1,28 @@
+{
+  "telemetry_snapshot": {
+    "host": "127.0.0.1",
+    "port": 5000,
+    "status": "SUCCESS",
+    "command": "show ip interface brief",
+    "data": [
+      {
+        "interface": "FastEthernet0/0",
+        "ip_address": "unassigned",
+        "status": "administratively down",
+        "proto": "down"
+      }
+    ]
+  },
+  "ai_triage_report": {
+    "root_cause": "Interface FastEthernet0/0 is administratively down, preventing network connectivity.",
+    "risk_level": "LOW",
+    "ios_commands": [
+      "show ip interface brief",
+      "show interface FastEthernet0/0",
+      "configure terminal",
+      "interface FastEthernet0/0",
+      "no shutdown"
+    ],
+    "confidence_score": 0.95
+  }
+}
