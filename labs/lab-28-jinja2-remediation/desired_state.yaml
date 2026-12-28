@@ -1,0 +1,14 @@
+global_standards:
+  dns_server: 8.8.8.8
+  ntp_server: 192.168.122.1
+  logging_buffer: 16384
+  vty_timeout_min: 5
+  motd_banner: "AUTHORIZED ACCESS ONLY - AUTOMATED GOLDEN BASELINE"
+
+devices:
+  - name: R1
+    host: 127.0.0.1
+    port: 5000
+  - name: R2
+    host: 127.0.0.1
+    port: 5001

@@ -1,0 +1,12 @@
+service timestamps debug datetime msec
+service timestamps log datetime msec
+no ip domain lookup
+ip name-server {{ dns_server }}
+ntp server {{ ntp_server }}
+logging buffered {{ logging_buffer }} debugging
+banner motd ^C
+{{ motd_banner }}
+^C
+line vty 0 4
+ exec-timeout {{ vty_timeout_min }} 0
+ logging synchronous
