@@ -1,0 +1,5 @@
+{
+  "show ip sla monitor statistics": "Round trip time (RTT)\tIndex 1\n\tLatest RTT: NoConnection/Busy/Timeout\nLatest operation start time: *07:48:43.495 UTC Mon Dec 28 2026\nLatest operation return code: No connection\nNumber of successes: 94\nNumber of failures: 12\nOperation time to live: Forever\n\n",
+  "show track 10": "Track 10\n  Response Time Reporter 1 reachability\n  Reachability is Down\n    2 changes, last change 00:00:45\n  Delay up 10 secs, down 5 secs\n  Latest operation return code: No connection\n  Tracked by:\n    STATIC-IP-ROUTING 0",
+  "show ip route static": "S*   0.0.0.0/0 [254/0] via 192.168.122.1"
+}
