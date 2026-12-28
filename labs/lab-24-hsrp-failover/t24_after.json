@@ -1,0 +1,36 @@
+{
+  "R1": {
+    "show standby brief": "                     P indicates configured to preempt.\n                     |\nInterface   Grp Prio P State    Active          Standby         Virtual IP     \nFa0/0       1   110  P Active   local           192.168.122.102 192.168.122.254",
+    "show ip interface brief": [
+      {
+        "interface": "FastEthernet0/0",
+        "ip_address": "192.168.122.101",
+        "status": "up",
+        "proto": "up"
+      },
+      {
+        "interface": "Loopback0",
+        "ip_address": "1.1.1.1",
+        "status": "up",
+        "proto": "up"
+      }
+    ]
+  },
+  "R2": {
+    "show standby brief": "                     P indicates configured to preempt.\n                     |\nInterface   Grp Prio P State    Active          Standby         Virtual IP     \nFa0/0       1   100  P Standby  192.168.122.101 local           192.168.122.254",
+    "show ip interface brief": [
+      {
+        "interface": "FastEthernet0/0",
+        "ip_address": "192.168.122.102",
+        "status": "up",
+        "proto": "up"
+      },
+      {
+        "interface": "Loopback0",
+        "ip_address": "2.2.2.2",
+        "status": "up",
+        "proto": "up"
+      }
+    ]
+  }
+}
