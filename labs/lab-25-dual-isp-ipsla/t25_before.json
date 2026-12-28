@@ -1,0 +1,12 @@
+{
+  "R1": {
+    "show ip route static": "S*   0.0.0.0/0 [1/0] via 192.168.122.102",
+    "show track brief": "      H indicates object created via HSRP.\n      |\nTrack H Object                         Parameter        Value\n1     H interface Loopback0            line-protocol    Up",
+    "show ip sla summary": "               ^\n% Invalid input detected at '^' marker.\n"
+  },
+  "R2": {
+    "show ip route static": "",
+    "show track brief": "",
+    "show ip sla summary": "               ^\n% Invalid input detected at '^' marker.\n"
+  }
+}
