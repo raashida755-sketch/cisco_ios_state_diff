@@ -1,6 +1,7 @@
 import os
 import sys
 import json
+import contextlib
 from typing import Dict, Any
 from mcp.server.mcpserver import MCPServer
 
@@ -23,14 +24,15 @@ from netguard_cli import (
     validate_rollback_safety,
 )
 
-# Initialize read-only FastMCP server
+# Initialize read-only MCPServer
 mcp = MCPServer("NetGuard-Cisco-IOS-Auditor")
 
 
 @mcp.tool()
 def list_inventory_devices() -> Dict[str, Any]:
     """List all Cisco IOS routers configured in the NetGuard fleet inventory (hostnames and ports only)."""
-    devices = load_inventory(DEFAULT_INVENTORY)
+    with contextlib.redirect_stdout(sys.stderr):
+        devices = load_inventory(DEFAULT_INVENTORY)
     return {
         "total_devices": len(devices),
         "devices": [
@@ -51,34 +53,36 @@ def inspect_device_drift(device_name: str) -> Dict[str, Any]:
     its golden baseline. Returns an ANONYMIZED unified diff (IPs, ASNs, and secret hashes
     are scrubbed locally before returning to the AI agent).
     """
-    devices = load_inventory(DEFAULT_INVENTORY, target_device=device_name)
-    if not devices:
-        return {"error": f"Device '{device_name}' not found in inventory."}
+    with contextlib.redirect_stdout(sys.stderr):
+        devices = load_inventory(DEFAULT_INVENTORY, target_device=device_name)
+        if not devices:
+            return {"error": f"Device '{device_name}' not found in inventory."}
 
-    baseline_path = os.path.join(BASELINE_DIR, f"{devices[0]['name']}.json")
-    if not os.path.exists(baseline_path):
-        return {
-            "error": f"Missing golden baseline for {device_name}. Run Lab 10 '--mode baseline' first."
-        }
+        baseline_path = os.path.join(BASELINE_DIR, f"{devices[0]['name']}.json")
+        if not os.path.exists(baseline_path):
+            return {
+                "error": f"Missing golden baseline for {device_name}. Run Lab 10 '--mode baseline' first."
+            }
 
-    with open(baseline_path, "r", encoding="utf-8") as f:
-        baseline_bundle = json.load(f)
+        with open(baseline_path, "r", encoding="utf-8") as f:
+            baseline_bundle = json.load(f)
 
-    name, current_bundle, err = collect_device_telemetry(devices[0])
-    if err:
-        return {"device": name, "status": "UNREACHABLE", "error": err}
+        name, current_bundle, err = collect_device_telemetry(devices[0])
+        if err:
+            return {"device": name, "status": "UNREACHABLE", "error": err}
 
-    raw_diff = compute_state_diff(name, baseline_bundle, current_bundle)
-    if not raw_diff.strip():
-        return {
-            "device": name,
-            "status": "CLEAN",
-            "redacted_tokens": 0,
-            "sanitized_diff": "",
-            "message": "No configuration or routing drift detected against golden baseline.",
-        }
+        raw_diff = compute_state_diff(name, baseline_bundle, current_bundle)
+        if not raw_diff.strip():
+            return {
+                "device": name,
+                "status": "CLEAN",
+                "redacted_tokens": 0,
+                "sanitized_diff": "",
+                "message": "No configuration or routing drift detected against golden baseline.",
+            }
 
-    sanitized_diff, token_map = sanitize_diff(raw_diff)
+        sanitized_diff, token_map = sanitize_diff(raw_diff)
+
     return {
         "device": name,
         "status": "DRIFTED",
@@ -98,30 +102,31 @@ def generate_quarantined_remediation_plan(device_name: str) -> Dict[str, Any]:
     4. De-sanitizes commands locally and validates against the catastrophic command blocklist.
     5. Quarantines the plan (NEVER pushes config changes over MCP).
     """
-    devices = load_inventory(DEFAULT_INVENTORY, target_device=device_name)
-    if not devices:
-        return {"error": f"Device '{device_name}' not found in inventory."}
+    with contextlib.redirect_stdout(sys.stderr):
+        devices = load_inventory(DEFAULT_INVENTORY, target_device=device_name)
+        if not devices:
+            return {"error": f"Device '{device_name}' not found in inventory."}
 
-    name = devices[0]["name"]
-    baseline_path = os.path.join(BASELINE_DIR, f"{name}.json")
-    if not os.path.exists(baseline_path):
-        return {"error": f"Missing golden baseline for {name}. Run '--mode baseline' first."}
+        name = devices[0]["name"]
+        baseline_path = os.path.join(BASELINE_DIR, f"{name}.json")
+        if not os.path.exists(baseline_path):
+            return {"error": f"Missing golden baseline for {name}. Run '--mode baseline' first."}
 
-    with open(baseline_path, "r", encoding="utf-8") as f:
-        baseline_bundle = json.load(f)
+        with open(baseline_path, "r", encoding="utf-8") as f:
+            baseline_bundle = json.load(f)
 
-    _, current_bundle, err = collect_device_telemetry(devices[0])
-    if err:
-        return {"device": name, "status": "UNREACHABLE", "error": err}
+        _, current_bundle, err = collect_device_telemetry(devices[0])
+        if err:
+            return {"device": name, "status": "UNREACHABLE", "error": err}
 
-    raw_diff = compute_state_diff(name, baseline_bundle, current_bundle)
-    if not raw_diff.strip():
-        return {"device": name, "status": "CLEAN", "message": "No drift detected."}
+        raw_diff = compute_state_diff(name, baseline_bundle, current_bundle)
+        if not raw_diff.strip():
+            return {"device": name, "status": "CLEAN", "message": "No drift detected."}
 
-    sanitized_diff, token_map = sanitize_diff(raw_diff)
-    report = analyze_sanitized_diff(name, sanitized_diff)
-    restored_commands = desanitize_commands(report.rollback_commands, token_map)
-    is_safe, safety_msg = validate_rollback_safety(restored_commands)
+        sanitized_diff, token_map = sanitize_diff(raw_diff)
+        report = analyze_sanitized_diff(name, sanitized_diff)
+        restored_commands = desanitize_commands(report.rollback_commands, token_map)
+        is_safe, safety_msg = validate_rollback_safety(restored_commands)
 
     if not is_safe:
         return {
