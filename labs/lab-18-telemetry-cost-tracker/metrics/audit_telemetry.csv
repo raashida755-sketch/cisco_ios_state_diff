@@ -1,0 +1,3 @@
+timestamp_utc,device,status,collection_ms,llm_ms,total_ms,model_used,prompt_tokens,output_tokens,tokens_saved,actual_cost_usd,saved_cost_usd,safety_status
+2026-12-29T05:29:20.473075+00:00,R1,CLEAN,9008.6,0.0,9035.8,SKIPPED (Deterministic Diff),0,0,830,0.0,0.000103,N/A
+2026-12-29T05:29:34.589218+00:00,R2,DRIFTED,10687.0,3156.5,14115.6,gemini-3.5-flash-lite,1139,104,0,0.000117,0.0,PASSED
