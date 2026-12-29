@@ -1,13 +1,17 @@
 import os
 import sys
+import asyncio
 import pytest
 
-# Add Lab 10 directory to Python path so netguard_cli can be imported directly
-LAB10_DIR = os.path.abspath(
-    os.path.join(os.path.dirname(__file__), "..", "labs", "lab-10-unified-cli-orchestrator")
-)
-if LAB10_DIR not in sys.path:
-    sys.path.insert(0, LAB10_DIR)
+# Add Lab 10, Lab 11, and Lab 13 directories to Python path
+ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+LAB10_DIR = os.path.join(ROOT_DIR, "labs", "lab-10-unified-cli-orchestrator")
+LAB11_DIR = os.path.join(ROOT_DIR, "labs", "lab-11-mcp-server")
+LAB13_DIR = os.path.join(ROOT_DIR, "labs", "lab-13-mcp-resources-prompts")
+
+for _d in (LAB10_DIR, LAB11_DIR, LAB13_DIR):
+    if _d not in sys.path:
+        sys.path.insert(0, _d)
 
 from netguard_cli import (
     sanitize_diff,
@@ -15,6 +19,8 @@ from netguard_cli import (
     validate_rollback_safety,
     compute_state_diff,
 )
+from netguard_mcp_server import mcp as mcp_v1
+from netguard_mcp_v2_server import mcp as mcp_v2
 
 
 # ---------------------------------------------------------------------------
@@ -124,3 +130,35 @@ def test_compute_state_diff_clean_vs_drifted():
     diff_output = compute_state_diff("R1", baseline, drifted)
 
     assert "ip route 198.51.100.0 255.255.255.0 10.99.99.254" in diff_output
+
+
+# ---------------------------------------------------------------------------
+# 4. MCP Server Read-Only Security & Primitive Registration Tests (Labs 11 & 13)
+# ---------------------------------------------------------------------------
+def test_mcp_servers_expose_strictly_read_only_tools():
+    v1_tools = {t.name for t in asyncio.run(mcp_v1.list_tools())}
+    v2_tools = {t.name for t in asyncio.run(mcp_v2.list_tools())}
+
+    expected = {
+        "list_inventory_devices",
+        "inspect_device_drift",
+        "generate_quarantined_remediation_plan",
+    }
+    assert v1_tools == expected
+    assert v2_tools == expected
+
+    # Ensure no write/push tools were accidentally exposed over MCP
+    forbidden_keywords = ("remediate", "push", "apply", "execute", "write")
+    for tool_name in v1_tools | v2_tools:
+        if tool_name != "generate_quarantined_remediation_plan":
+            assert not any(kw in tool_name for kw in forbidden_keywords)
+
+
+def test_mcp_v2_registers_resources_and_prompts():
+    resources = {str(r.uri) for r in asyncio.run(mcp_v2.list_resources())}
+    templates = {t.uri_template for t in asyncio.run(mcp_v2.list_resource_templates())}
+    prompts = {p.name for p in asyncio.run(mcp_v2.list_prompts())}
+
+    assert "netguard://policy/guardrails" in resources
+    assert "baseline://{device_name}" in templates
+    assert {"noc_fleet_drift_audit", "single_router_incident_triage"}.issubset(prompts)
