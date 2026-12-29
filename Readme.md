@@ -1,10 +1,10 @@
-## AI-Augmented Network Triage, Guardrail & MCP Agent Architecture (Labs 01–14)
+## AI-Augmented Network Triage, Guardrail & MCP Agent Architecture (Labs 01–20)
 
 ![NetGuard Guardrails & MCP CI](https://github.com)
 
-A complete, production-hardened Cisco IOS automation and agentic infrastructure suite combining deterministic guardrails (`difflib`, regex allowlists, reversible IP/ASN/hash anonymization, catastrophic command blocklists, Pydantic schemas, and device-scoped Human-in-the-Loop approval gates), Model Context Protocol (`MCPServer` v2.x Tools, Resources, and Prompts), autonomous Gemini tool-calling agents, and automated GitHub Actions CI verification.
+A complete, production-hardened Cisco IOS automation and agentic infrastructure suite combining deterministic guardrails (`difflib`, regex allowlists, reversible IP/ASN/hostname/hash anonymization, role-aware catastrophic command blocklists, Pydantic schemas, and device-scoped Human-in-the-Loop approval gates), Model Context Protocol (`MCPServer` v2.x Tools, Resources, and Prompts), autonomous Gemini tool-calling agents, ChatOps alerting, FinOps telemetry, continuous drift watchdogs, and automated GitHub Actions CI verification.
 
-### Engineering Progression Ledger
+### Engineering Progression Ledger (20/20 Complete)
 
 | Lab | Module & Path | Core Capabilities | Verified Engineering Outcome |
 | :--- | :--- | :--- | :--- |
@@ -22,6 +22,12 @@ A complete, production-hardened Cisco IOS automation and agentic infrastructure 
 | **Lab 12** | `labs/lab-12-mcp-agent-client/netguard_agent_client.py` | `mcp.client.stdio`, `ClientSession`, dynamic Gemini function-calling loop | Built an autonomous AI triage agent that discovers MCP tools dynamically over `stdio` and audits live GNS3 routers end to end. |
 | **Lab 13** | `labs/lab-13-mcp-resources-prompts/netguard_mcp_v2_server.py` | `@mcp.resource()`, `@mcp.prompt()`, `@mcp.tool()` | Upgraded the MCP server with addressable sanitized golden baselines (`baseline://{device_name}`), guardrail policy resources (`netguard://policy/guardrails`), and NOC triage runbooks. |
 | **Lab 14** | `.github/workflows/netguard_ci.yml` & `tests/test_guardrails.py` | GitHub Actions CI/CD, `pytest` (18 offline guardrail & MCP contract tests) | Automated continuous verification of sanitization, command blocklists, and MCP read-only boundaries on every push to `main`. |
+| **Lab 15** | `labs/lab-15-mcp-v2-agent-upgrade/netguard_agent_v2.py` | Dynamic MCP `get_prompt()`, `read_resource()`, and `call_tool()` orchestration | Upgraded the Gemini agent client to fetch server-side NOC runbook prompts and inspect guardrail/baseline resources dynamically. |
+| **Lab 16** | `labs/lab-16-chatops-webhook-alerting/netguard_webhook_alerter.py` | Structured ChatOps JSON webhook dispatcher + local mock NOC receiver (`HTTPServer`) | Dispatched sanitized incident alert cards with blocklist verification status and local HITL approval commands only when drift occurs. |
+| **Lab 17** | `labs/lab-17-role-aware-policy-engine/netguard_policy_engine.py` | Role-aware (`core-bgp` vs. `branch-edge`) & multi-vendor (`Cisco`, `Arista`, `Juniper`) blocklists + hostname redaction | Enforced blast-radius guardrails per device role/vendor and scrubbed router hostnames (`[HOST_n]`) alongside IPs, ASNs, and hashes. |
+| **Lab 18** | `labs/lab-18-telemetry-cost-tracker/netguard_telemetry_tracker.py` | FinOps token accounting (`usage_metadata`), latency breakdown, CSV metrics ledger | Tracked SSH/Telnet vs. LLM latency, exact inference spend (`$0.000117`/drifted node), and clean-node token savings (`830` tokens saved/clean node). |
+| **Lab 19** | `labs/lab-19-continuous-drift-watchdog/netguard_watchdog.py` | Scheduled polling daemon, SHA-256 diff-fingerprint deduplication, auto-recovery alerts | Suppressed duplicate alerts and LLM calls (`0` tokens) on persistent drift while dispatching closure notifications upon recovery. |
+| **Lab 20** | `labs/lab-20-capstone-noc-drill/netguard_capstone_drill.py` | Full 5-stage autonomous NOC incident drill (`MCP v2` + `Policy Engine` + `ChatOps` + `HITL` + `Compliance Report`) | Executed an end-to-end live GNS3 incident drill in `67.0s` with full guardrail enforcement and executive compliance reporting. |
 
 ### Quickstart Execution
 
@@ -35,9 +41,9 @@ python labs/lab-10-unified-cli-orchestrator/netguard_cli.py --mode baseline
 # 3. Read-only fleet audit + terminal dashboard + client Markdown report (zero config changes)
 python labs/lab-10-unified-cli-orchestrator/netguard_cli.py --mode dry-run
 
-# 4. Run autonomous Gemini MCP agent client over stdio against live GNS3 fleet
-python labs/lab-12-mcp-agent-client/netguard_agent_client.py
+# 4. Run autonomous MCP v2 agent client (consumes server Prompts, Resources & Tools)
+python labs/lab-15-mcp-v2-agent-upgrade/netguard_agent_v2.py --prompt noc_fleet_drift_audit
 
-# 5. Targeted device remediation with safety blocklist, HITL gate, and auto-verification
-python labs/lab-10-unified-cli-orchestrator/netguard_cli.py --mode remediate --device R2
+# 5. Run full 5-stage Capstone NOC Incident Drill with ChatOps alerting & HITL gate
+python labs/lab-20-capstone-noc-drill/netguard_capstone_drill.py
 ```
