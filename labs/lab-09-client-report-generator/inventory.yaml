@@ -1,0 +1,16 @@
+devices:
+  - name: R1
+    device_type: cisco_ios_telnet
+    host: 127.0.0.1
+    port: 5000
+    username: admin
+    password: cisco
+    secret: cisco
+
+  - name: R2
+    device_type: cisco_ios_telnet
+    host: 127.0.0.1
+    port: 5001
+    username: admin
+    password: cisco
+    secret: cisco
